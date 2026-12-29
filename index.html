@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17212b">
+<title>Dentsu Pay — Airtel Money / MTN MoMo (FCFA)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#17212b;color:#eef4fb;padding:22px 16px 40px}
+  .wrap{max-width:520px;margin:0 auto}
+  h1{font-size:26px;margin:6px 0 4px}
+  .sub{color:#9fb3c8;margin:0 0 18px;font-size:14px}
+  .card{background:#1e2c3a;border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:18px;margin:14px 0;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+  label{display:block;font-size:13px;color:#9fb3c8;margin:12px 2px 6px}
+  input,select{width:100%;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:#0f1923;color:#fff;font-size:16px}
+  button{width:100%;padding:15px;border:0;border-radius:18px;font-size:16px;font-weight:800;cursor:pointer;margin-top:14px}
+  .op{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .op button{margin:0;background:#0f1923;color:#cfe0f2;border:2px solid transparent}
+  .op button.sel{border-color:#3ce07c;color:#fff;background:#123528}
+  .cta{background:linear-gradient(135deg,#3ce07c,#1fb457);color:#04240f}
+  .ghost{background:#0f1923;color:#cfe0f2}
+  .num{font-size:22px;font-weight:900;letter-spacing:.5px;text-align:center;background:#0f1923;border-radius:16px;padding:14px;margin:10px 0}
+  .ok{background:#0d2b1a;border:1px solid #1fb457;border-radius:16px;padding:14px;color:#b9f4d0}
+  .warn{color:#ffd166;font-size:13px}
+  .small{font-size:12.5px;color:#8fa6bd}
+  .badge{display:inline-block;background:#ffd166;color:#3a2a00;font-weight:800;font-size:12px;border-radius:999px;padding:4px 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💳 Dentsu Pay</h1>
+  <p class="sub">Paiement Afrique en temps réel — Congo-Brazzaville (+242), FCFA (XAF).<br>
+  <span class="badge">Voie rapide</span> envoi mobile money + code de transaction.</p>
+
+  <div class="card">
+    <div class="op">
+      <button type="button" id="opAirtel" class="sel">🔴 Airtel Money</button>
+      <button type="button" id="opMtn">🟡 MTN MoMo</button>
+    </div>
+
+    <label>Montant (FCFA)</label>
+    <input id="amount" type="number" min="100" step="50" placeholder="Ex : 1000">
+    <label>Nom complet</label>
+    <input id="name" type="text" placeholder="Ton nom">
+    <label>Ton numéro (celui qui envoie)</label>
+    <input id="phone" type="tel" placeholder="+242 ...">
+    <label>Code de transaction reçu après l'envoi</label>
+    <input id="tx" type="text" placeholder="Ex : MP260101...">
+
+    <button class="cta" id="go" type="button">J'ai envoyé — valider mon paiement</button>
+    <p class="small">1) Envoie le montant au numéro ci-dessous. 2) Copie le code de transaction. 3) Colle-le ici et valide.</p>
+    <div id="msg"></div>
+  </div>
+
+  <div class="card">
+    <b id="destTitle">Numéro de réception Airtel Money</b>
+    <div class="num" id="destNum">+242 06 514 1056</div>
+    <p class="warn">⚠️ Numéro de démonstration à remplacer par ton vrai numéro marchand Airtel / MTN (dans le code, en haut du script).</p>
+    <p class="small">Référence de suivi : <b id="refOut">—</b></p>
+  </div>
+
+  <div class="card">
+    <b>Paiement automatique (agrégateur)</b>
+    <p class="small">Dès que ton compte marchand agrégateur est ouvert (ex. CinetPay / DPO), ce bouton branchera le paiement 100 % automatique : le client paie, l'argent arrive chez toi, la commande se valide seule.</p>
+    <button class="ghost" type="button" onclick="document.getElementById('msg').innerHTML='&lt;p class=warn&gt;Bientôt : ouvre ton compte marchand agrégateur, puis colle tes clés API ici.&lt;/p&gt;'">🚀 Activer le paiement automatique</button>
+    <p class="small">Étapes : 1) compte marchand + KYC, 2) clés API, 3) je branche le webhook — validation automatique en temps réel.</p>
+  </div>
+</div>
+
+<script>
+  // === A REMPLACER PAR TES VRAIS NUMEROS MARCHANDS ===
+  var MERCHANT = { airtel: '+242 06 514 1056', mtn: '+242 06 514 1056' };
+  var op = 'airtel';
+  var a = document.getElementById('opAirtel'), m = document.getElementById('opMtn');
+  function setOp(o){
+    op = o;
+    a.classList.toggle('sel', o==='airtel'); m.classList.toggle('sel', o==='mtn');
+    document.getElementById('destNum').textContent = MERCHANT[o];
+    document.getElementById('destTitle').textContent = o==='airtel' ? 'Numéro de réception Airtel Money' : 'Numéro de réception MTN MoMo';
+  }
+  a.onclick = function(){ setOp('airtel'); }; m.onclick = function(){ setOp('mtn'); };
+
+  document.getElementById('go').onclick = async function(){
+    var msg = document.getElementById('msg');
+    var body = {
+      operator: op,
+      amount: Number(document.getElementById('amount').value||0),
+      name: document.getElementById('name').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      txCode: document.getElementById('tx').value.trim()
+    };
+    if (!body.amount || body.amount < 100) { msg.innerHTML = '<p class="warn">Entre un montant d\'au moins 100 FCFA.</p>'; return; }
+    if (!body.name || !body.phone) { msg.innerHTML = '<p class="warn">Entre ton nom et ton numéro.</p>'; return; }
+    if (body.txCode.length < 6) { msg.innerHTML = '<p class="warn">Envoie d\'abord l\'argent, puis colle le code de transaction complet.</p>'; return; }
+    msg.innerHTML = '<p class="small">Enregistrement...</p>';
+    try {
+      var r = await fetch('/api/pay/create', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+      var d = await r.json();
+      if (!d.ok) throw new Error(d.error||'erreur');
+      document.getElementById('refOut').textContent = d.ref;
+      msg.innerHTML = '<div class="ok">✅ Paiement reçu en attente de validation.<br>Référence : <b>'+d.ref+'</b><br>Montant : '+d.amount+' FCFA — '+(d.operator==='airtel'?'Airtel Money':'MTN MoMo')+'<br>Statut : en attente de confirmation du marchand.</div>';
+    } catch(e){
+      msg.innerHTML = '<p class="warn">Erreur : '+e.message+'. Vérifie ta connexion.</p>';
+    }
+  };
+</script>
+</body>
+</html>
