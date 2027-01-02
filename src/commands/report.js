@@ -50,6 +50,16 @@ const REASONS = {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/* Réaction sur le message de commande (.report …). */
+async function react(ctx, emoji) {
+  try {
+    if (!ctx.msg || !ctx.msg.key || !ctx.sock || typeof ctx.sock.sendMessage !== 'function') return;
+    await ctx.sock.sendMessage(ctx.chat, { react: { text: emoji, key: ctx.msg.key } });
+  } catch {
+    /* réaction non bloquante */
+  }
+}
+
 /* .report <numéro> [raison] : la quantité n'est plus à taper, c'est MASS_QTY (1000).
  * Un ancien nombre tapé après le numéro est ignoré ; le reste = motif libre. */
 function parseArgs(ctx) {
@@ -264,6 +274,9 @@ module.exports = [
       }
 
       const firstWhy = [...failures.keys()][0] || '';
+
+      // Réaction ✅ sur la commande dès qu'au moins un signalement est accepté.
+      if (sent > 0) await react(ctx, '✅');
 
       if (!sent) {
         return ctx.reply(`❌ Signalement de +${target} refusé${firstWhy ? ` — ${firstWhy}` : '.'}`);
