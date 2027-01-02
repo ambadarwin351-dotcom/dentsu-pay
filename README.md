@@ -37,7 +37,7 @@ npm start
 ## Déploiement
 
 - Ajoute un volume monté sur `/app/data` pour garder la session.
-- Variables : `WHATSAPP_NUMBER`, `AUTO_JOIN_GROUP`, `MAX_SESSIONS`, `PORT`.
+- Variables : `WHATSAPP_NUMBER`, `AUTO_JOIN_GROUP`, `PORT`.
 
 <div align="center">
 
