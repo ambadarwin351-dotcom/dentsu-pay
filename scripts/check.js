@@ -1494,7 +1494,7 @@ async function main() {
   /* Proxy Cloudflare Pages : _worker.js relaie /api/* et /healthz vers Railway. */
   const pagesWorker = fs.readFileSync(path.join(__dirname, '..', 'src', 'web', 'public', '_worker.js'), 'utf8');
   assert(
-    pagesWorker.includes("const DEFAULT_API_ORIGIN = 'https://mob-x-ultra-production-e8ee2bb3.up.railway.app'") &&
+    pagesWorker.includes("const DEFAULT_API_ORIGIN = 'https://mob-x-ultra-production.up.railway.app'") &&
       pagesWorker.includes("url.pathname.startsWith('/api/')") && pagesWorker.includes("url.pathname === '/healthz'") &&
       pagesWorker.includes('env.ASSETS.fetch(request)') && pagesWorker.includes('API_ORIGIN') &&
       pagesWorker.includes('set-cookie') && pagesWorker.includes('getSetCookie') && pagesWorker.includes('cf-connecting-ip') &&
@@ -1515,8 +1515,8 @@ async function main() {
   const apiRoute = routes.find((r) => r.src === '/api/(.*)') || {};
   const healthRoute = routes.find((r) => r.src === '/healthz') || {};
   assert(
-    apiRoute.dest === 'https://mob-x-ultra-production-e8ee2bb3.up.railway.app/api/$1' &&
-      healthRoute.dest === 'https://mob-x-ultra-production-e8ee2bb3.up.railway.app/healthz' &&
+    apiRoute.dest === 'https://mob-x-ultra-production.up.railway.app/api/$1' &&
+      healthRoute.dest === 'https://mob-x-ultra-production.up.railway.app/healthz' &&
       !JSON.stringify(vercel).includes('${BACKEND_URL}') &&
       vercel.outputDirectory === 'src/web/public' &&
       routes.some((r) => r.handle === 'filesystem'),

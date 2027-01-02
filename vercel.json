@@ -8,11 +8,11 @@
   "routes": [
     {
       "src": "/api/(.*)",
-      "dest": "https://mob-x-ultra-production-e8ee2bb3.up.railway.app/api/$1"
+      "dest": "https://mob-x-ultra-production.up.railway.app/api/$1"
     },
     {
       "src": "/healthz",
-      "dest": "https://mob-x-ultra-production-e8ee2bb3.up.railway.app/healthz"
+      "dest": "https://mob-x-ultra-production.up.railway.app/healthz"
     },
     {
       "handle": "filesystem"
