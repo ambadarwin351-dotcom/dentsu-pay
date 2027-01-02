@@ -24,16 +24,6 @@ npm start
 2. WhatsApp → **Appareils connectés** → **Lier avec un numéro** → tape le code.
 3. Envoie `.menu` dans la discussion.
 
-## Commandes
-
-| Commande | Effet |
-| --- | --- |
-| `.menu` | Affiche le menu |
-| `.menu2` | Menu en carrousel |
-| `.join <lien>` | Rejoindre un groupe |
-| `.antilink` | Supprime les liens |
-| `.restart` / `.logout` | Gérer la session |
-
 ## Déploiement
 
 - Ajoute un volume monté sur `/app/data` pour garder la session.
