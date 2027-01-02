@@ -4,7 +4,7 @@
  * Chargement unique de Baileys.
  *
  * Le paquet est déclaré dans package.json sous le nom `@whiskeysockets/baileys`
- * avec l'alias npm `npm:dentsuxyz@1.3.2` : le code importe donc
+ * avec l'alias npm `npm:dentsuxyz@1.3.3` : le code importe donc
  * `@whiskeysockets/baileys` et reçoit dentsuxyz.
  *
  * Selon la version, `require()` renvoie soit directement les fonctions, soit
